@@ -1,0 +1,29 @@
+Since HTML5 only supports streaming of mp4 and webm files, you may need to convert some of your videos. [ffmpeg](https://ffmpeg.org/) is a great tool for this, and provides a simple way to convert your videos from your terminal.
+
+## mkv to mp4
+
+mkv may not be supported by HTML5, but it is really easy to convert it to mp4. Suppose you download `somevideo.mkv`, you can convert it like this:
+
+```
+ffmpeg -i somevideo.mkv -vcodec copy somevideo.mp4
+```
+
+What the vcodec flag does is, skip the video encoding and just dump the video as it is into the mp4 container. Encoding is not needed for mkv files.
+
+## Hardcode subtitles
+
+You can convert a video AND hardcode subs with a single command. if you have a `myvideo.mkv` with a subtitles file `myvideo.srt` you can use:
+
+```
+ffmpeg -i myvideo.mkv -vcodec copy -vf subtitles=myvideo.srt myvideo.mp4
+```
+
+### Converting multiple files
+
+Suppose now that you downloaded a whole folder of mkv videos. Using any of the previous commands for every video is a boring and menial task. You can use a single for loop to convert every file.
+
+```
+for i in *mkv; do ffmpeg -i "$i" -vcodec copy "${i%.mkv}.mp4"; done
+```
+
+This loop takes every single mkv file and converts it to mp4 using the same name of the input file and adding the appropriate extension. 
