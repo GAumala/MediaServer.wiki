@@ -8,7 +8,7 @@ mkv may not be supported by HTML5, but it is really easy to convert it to mp4. S
 ffmpeg -i somevideo.mkv -vcodec copy somevideo.mp4
 ```
 
-What the vcodec flag does is, skip the video encoding and just dump the video as it is into the mp4 container. Encoding is not needed for mkv files.
+What the vcodec flag does is, skip the video encoding and just dump the video as it is into the mp4 container. Encoding is not needed for mkv files, therefore this process is very fast.
 
 ## Hardcode subtitles
 
@@ -17,7 +17,7 @@ You can convert a video AND hardcode subs with a single command. if you have a `
 ```
 ffmpeg -i myvideo.mkv -vf subtitles=myvideo.srt myvideo.mp4
 ```
-Notice that you can't dump the video as it is anymore. To hardcode the subs encoding is needed.
+Notice that you can't dump the video as it is anymore. To hardcode the subs encoding is needed. This may take a while. You cam also use this command to hardcode subs without converting.
 
 ### Converting multiple files
 
