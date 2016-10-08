@@ -17,7 +17,7 @@ You can convert a video AND hardcode subs with a single command. if you have a `
 ```
 ffmpeg -i myvideo.mkv -vf subtitles=myvideo.srt myvideo.mp4
 ```
-Notice that you can't dump the video as it is anymore. To hardcode the subs encoding is needed. This may take a while. You cam also use this command to hardcode subs without converting.
+Notice that you can't dump the video as it is anymore. To hardcode the subs encoding is needed. This may take a while. You can also use this command to hardcode subs without converting.
 
 ### Converting multiple files
 
