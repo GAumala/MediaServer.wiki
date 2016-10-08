@@ -15,8 +15,9 @@ What the vcodec flag does is, skip the video encoding and just dump the video as
 You can convert a video AND hardcode subs with a single command. if you have a `myvideo.mkv` with a subtitles file `myvideo.srt` you can use:
 
 ```
-ffmpeg -i myvideo.mkv -vcodec copy -vf subtitles=myvideo.srt myvideo.mp4
+ffmpeg -i myvideo.mkv -vf subtitles=myvideo.srt myvideo.mp4
 ```
+Notice that you can't dump the video as it is anymore. To hardcode the subs encoding is needed.
 
 ### Converting multiple files
 
