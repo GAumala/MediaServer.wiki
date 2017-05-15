@@ -19,6 +19,14 @@ ffmpeg -i myvideo.mkv -vf subtitles=myvideo.srt myvideo.mp4
 ```
 Notice that you can't dump the video as it is anymore. To hardcode the subs encoding is needed. This may take a while. You can also use this command to hardcode subs without converting.
 
+## Scale videos
+
+Scaling videos is similar to hardcoding subs. For example if you wanted to upscale your video to 1280x720 you could do this:
+
+```
+ffmpeg -i myvideo.mp4 -vf scale=1280:720 myvideo1280x720.mp4
+```
+
 ### Converting multiple files
 
 Suppose now that you downloaded a whole folder of mkv videos. Using any of the previous commands for every video is a boring and menial task. You can use a single for loop to convert every file.
