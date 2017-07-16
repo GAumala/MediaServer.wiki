@@ -35,9 +35,9 @@ To reduce your video's file size, it is not enough to down scale the video, you 
 ffmpeg -i myvideo.mp4 -s 1280x720 -b:v 1024k mycompressedvideo.mp4
 ```
 
-### Converting multiple files
+## Converting multiple files
 
-Suppose now that you downloaded a whole folder of mkv videos. Using any of the previous commands for every video is a boring and menial task. You can use a single for loop to convert every file.
+Suppose now that you downloaded a whole folder of mkv videos. Using any of the previous commands for every video is a boring and menial task. In bash, you can use a single for loop to convert every file.
 
 ```
 for i in *mkv; do ffmpeg -i "$i" -vcodec copy "${i%.mkv}.mp4"; done
