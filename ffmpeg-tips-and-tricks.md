@@ -27,6 +27,14 @@ Scaling videos is similar to hardcoding subs. For example if you wanted to upsca
 ffmpeg -i myvideo.mp4 -vf scale=1280:720 myvideo1280x720.mp4
 ```
 
+## Video compression
+
+To reduce your video's file size, it is not enough to down scale the video, you need to reduce the bitrate as well. If you wanted to downscale your video to 1280x720 and reduce bitrate to 1024k you could do this:
+
+```
+ffmpeg -i myvideo.mp4 -s 1280x720 -b:v 1024k mycompressedvideo.mp4
+```
+
 ### Converting multiple files
 
 Suppose now that you downloaded a whole folder of mkv videos. Using any of the previous commands for every video is a boring and menial task. You can use a single for loop to convert every file.
